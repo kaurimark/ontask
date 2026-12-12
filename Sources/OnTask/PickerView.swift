@@ -7,19 +7,18 @@ struct PickerView: View {
     var body: some View {
         VStack(spacing: 20) {
             VStack(spacing: 4) {
-                Text(title).font(.headline)
-                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+                Text(title).font(.allo(15, weight: 560))
+                if let subtitle { Text(subtitle).font(.allo(12)).foregroundStyle(.secondary) }
             }
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(state.input.isEmpty ? "–" : state.input)
-                    .font(.system(size: 76, weight: .thin, design: .rounded))
-                    .monospacedDigit()
+                    .font(.allo(76, weight: 250))
                     .contentTransition(.numericText())
                     .padding(.horizontal, 10)
                     .background(state.fresh ? Color.primary.opacity(0.08) : .clear,
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                Text("min").font(.title3).foregroundStyle(.secondary)
+                Text("min").font(.allo(16)).foregroundStyle(.secondary)
             }
             .animation(.snappy(duration: 0.15), value: state.input)
 
@@ -27,7 +26,7 @@ struct PickerView: View {
                 ForEach(Model.presets, id: \.self) { p in
                     Button { state.set(p); state.start() } label: {
                         Text("\(p)")
-                            .font(.callout).monospacedDigit()
+                            .font(.allo(13, weight: 450))
                             .frame(width: 48, height: 30)
                             .background(Color.primary.opacity(p == state.minutes ? 0.16 : 0.05), in: Capsule())
                     }
@@ -62,10 +61,10 @@ struct PickerView: View {
 
     private func hint(_ key: String, _ label: String) -> some View {
         HStack(spacing: 4) {
-            Text(key).fontWeight(.medium)
+            Text(key).font(.allo(11, weight: 560))
             Text(label)
         }
-        .font(.caption)
+        .font(.allo(11))
         .foregroundStyle(.tertiary)
     }
 }

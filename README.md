@@ -40,8 +40,11 @@ scripts/build.sh install
 - `Sources/OnTask/Panel.swift`: floating picker window and its keys.
 - `Sources/OnTask/PickerView.swift`: picker UI, glass helper.
 - `Sources/OnTask/MenuView.swift`: menu bar dropdown.
+- `Sources/OnTask/Allo.swift`: the Allo font and its roundness setting.
+- `Resources/`: font file and its license, copied into the app.
 
 ## Notes
 
 - `⌃⌘T` is also Finder's "Add to Sidebar". OnTask's global hotkey wins over it.
 - The ding is the macOS system sound. TomatoBar's sounds are not reused: TomatoBar's code is MIT, but its sounds are licensed separately from a third party.
+- The font is [Allo](https://allo.joshpuckett.me/) by Josh Puckett, variable, semi-round (roundness 60). License: SIL Open Font License 1.1, in `Resources/OFL.txt`. The menu bar label keeps the system font.

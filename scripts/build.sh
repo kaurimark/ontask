@@ -8,6 +8,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp .build/release/OnTask "$APP/Contents/MacOS/OnTask"
 cp Info.plist "$APP/Contents/Info.plist"
+mkdir -p "$APP/Contents/Resources"
+cp Resources/* "$APP/Contents/Resources/"
 codesign --force --sign - "$APP"
 if [ "${1:-}" = install ]; then
     pkill -x OnTask || true

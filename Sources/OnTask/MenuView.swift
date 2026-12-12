@@ -17,8 +17,9 @@ struct MenuView: View {
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }.buttonStyle(.plain).foregroundStyle(.secondary)
             }
-            .font(.caption)
+            .font(.allo(11))
         }
+        .font(.allo(13))
         .padding(16)
         .frame(width: 280)
     }
@@ -27,11 +28,11 @@ struct MenuView: View {
         HStack(alignment: .firstTextBaseline) {
             if model.isRunning {
                 Text(model.remainingLong)
-                    .font(.system(size: 34, weight: .light, design: .rounded)).monospacedDigit()
+                    .font(.allo(34, weight: 300))
                 Spacer()
                 Button("Stop") { model.stop() }
             } else {
-                Text("Idle").font(.system(size: 34, weight: .light, design: .rounded)).foregroundStyle(.secondary)
+                Text("Idle").font(.allo(34, weight: 300)).foregroundStyle(.secondary)
                 Spacer()
                 Button("Start \(model.defaultMinutes) min") { model.start(minutes: model.defaultMinutes) }
             }
@@ -42,16 +43,16 @@ struct MenuView: View {
         let days = model.recent(days: 7)
         let top = max(1, days.map(\.count).max() ?? 1)
         return VStack(alignment: .leading, spacing: 8) {
-            Text("\(model.today) today").font(.subheadline)
+            Text("\(model.today) today").font(.allo(12, weight: 500))
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(days, id: \.date) { day in
                     VStack(spacing: 4) {
-                        Text(day.count > 0 ? "\(day.count)" : " ").font(.caption2).foregroundStyle(.secondary)
+                        Text(day.count > 0 ? "\(day.count)" : " ").font(.allo(10)).foregroundStyle(.secondary)
                         Capsule()
                             .fill(Color.primary.opacity(day.count > 0 ? 0.7 : 0.12))
                             .frame(width: 22, height: 4 + 36 * CGFloat(day.count) / CGFloat(top))
                         Text(day.date.formatted(.dateTime.weekday(.narrow)))
-                            .font(.caption2).foregroundStyle(.tertiary)
+                            .font(.allo(10)).foregroundStyle(.tertiary)
                     }
                 }
             }
@@ -68,7 +69,7 @@ struct MenuView: View {
                     openAtLogin = SMAppService.mainApp.status == .enabled
                 }
             if model.hotKeyFailed {
-                Text("⌃⌘T is taken by another app.").font(.caption).foregroundStyle(.secondary)
+                Text("⌃⌘T is taken by another app.").font(.allo(11)).foregroundStyle(.secondary)
             }
         }
         .toggleStyle(.switch)
